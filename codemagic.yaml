@@ -65,7 +65,7 @@ workflows:
       - name: Flutter build IPA
         script: |
           set -e
-          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          LATEST=$(app-store-connect get-latest-build-number "$APP_STORE_APPLE_ID")
           BUILD_NUMBER=$((LATEST + 1))
           # Version name (e.g. 1.0.1) comes from pubspec.yaml; bump it there for a new App Store version.
           flutter build ipa --release \
